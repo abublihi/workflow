@@ -104,6 +104,7 @@ jobs:
           REDIS_HOST: 127.0.0.1
           REDIS_PASSWORD:
           REDIS_PORT: ${{ job.services.redis.ports[6379] }}
+          CACHE_DRIVER: redis
           MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
         run: |
           php -r '$pdo = new PDO(sprintf("mysql:host=127.0.0.1;port=%s", getenv("MYSQL_PORT")), "root", "password"); $pdo->exec("CREATE DATABASE IF NOT EXISTS testbench");'
@@ -123,4 +124,5 @@ jobs:
           REDIS_HOST: 127.0.0.1
           REDIS_PASSWORD:
           REDIS_PORT: ${{ job.services.redis.ports[6379] }}
+          CACHE_DRIVER: redis
         run: vendor/bin/phpunit --testdox --testsuite feature --filter AsyncWorkflowTest
