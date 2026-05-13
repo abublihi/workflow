@@ -19,7 +19,7 @@ use React\Promise\PromiseInterface;
 use Throwable;
 use Workflow\Events\WorkflowCompleted;
 use Workflow\Exceptions\TransitionNotFound;
-use Workflow\Middleware\WithoutOverlappingMiddleware;
+use Workflow\Middleware\WithoutOverlappingUsingRedisMiddleware;
 use Workflow\Models\StoredWorkflow;
 use Workflow\Serializers\Serializer;
 use Workflow\States\WorkflowCompletedStatus;
@@ -146,11 +146,11 @@ class Workflow implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
 
         if ($parentWorkflow) {
             return [
-                new WithoutOverlappingMiddleware($parentWorkflow->id, WithoutOverlappingMiddleware::ACTIVITY, 0, 15),
+                new WithoutOverlappingUsingRedisMiddleware($parentWorkflow->id, WithoutOverlappingUsingRedisMiddleware::ACTIVITY, 0, 15),
             ];
         }
         return [
-            new WithoutOverlappingMiddleware($this->storedWorkflow->id, WithoutOverlappingMiddleware::WORKFLOW, 0, 15),
+            new WithoutOverlappingUsingRedisMiddleware($this->storedWorkflow->id, WithoutOverlappingUsingRedisMiddleware::WORKFLOW, 0, 15),
         ];
     }
 

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Workflow\Exceptions\TransitionNotFound;
-use Workflow\Middleware\WithoutOverlappingMiddleware;
+use Workflow\Middleware\WithoutOverlappingUsingRedisMiddleware;
 use Workflow\Models\StoredWorkflow;
 
 final class ChildWorkflow implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
@@ -75,7 +75,7 @@ final class ChildWorkflow implements ShouldBeEncrypted, ShouldBeUnique, ShouldQu
     public function middleware()
     {
         return [
-            new WithoutOverlappingMiddleware($this->parentWorkflow->id, WithoutOverlappingMiddleware::ACTIVITY, 0, 15),
+            new WithoutOverlappingUsingRedisMiddleware($this->parentWorkflow->id, WithoutOverlappingUsingRedisMiddleware::ACTIVITY, 0, 15),
         ];
     }
 

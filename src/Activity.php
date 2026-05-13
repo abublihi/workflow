@@ -20,7 +20,7 @@ use SplFileObject;
 use Throwable;
 use Workflow\Exceptions\NonRetryableExceptionContract;
 use Workflow\Middleware\ActivityMiddleware;
-use Workflow\Middleware\WithoutOverlappingMiddleware;
+use Workflow\Middleware\WithoutOverlappingUsingRedisMiddleware;
 use Workflow\Models\StoredWorkflow;
 use Workflow\Serializers\Serializer;
 use Workflow\Traits\ResolvesMethodDependencies;
@@ -135,9 +135,9 @@ class Activity implements ShouldBeEncrypted, ShouldBeUnique, ShouldQueue
     public function middleware()
     {
         return [
-            new WithoutOverlappingMiddleware(
+            new WithoutOverlappingUsingRedisMiddleware(
                 $this->storedWorkflow->id,
-                WithoutOverlappingMiddleware::ACTIVITY,
+                WithoutOverlappingUsingRedisMiddleware::ACTIVITY,
                 0,
                 $this->timeout
             ),
