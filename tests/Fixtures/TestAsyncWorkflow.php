@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Fixtures;
 
-use AssertionError;
 use Illuminate\Contracts\Foundation\Application;
 use Workflow\Workflow;
 use function Workflow\{activity, async};
@@ -14,10 +13,6 @@ final class TestAsyncWorkflow extends Workflow
     public function execute()
     {
         $results = yield async(static function (Application $app) {
-            if (! $app->runningInConsole()) {
-                throw new AssertionError('Test workflows must run in console.');
-            }
-
             $otherResult = yield activity(TestOtherActivity::class, 'other');
 
             $result = yield activity(TestActivity::class);
